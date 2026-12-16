@@ -5,7 +5,14 @@ hang_doi = []  # mỗi lệnh in: {"ma_sv": ..., "so_trang": ...}, theo thứ t�
 
 
 def gui_lenh_in(ma_sv, so_trang):
-    pass
+    if not (1 <= so_trang <= TRANG_TOI_DA):
+        return False
+    for lenh in hang_doi:
+        if lenh["ma_sv"] == ma_sv:
+            return False
+            
+    hang_doi.append({"ma_sv": ma_sv, "so_trang": so_trang})
+    return True
 
 
 def xem_hang_doi():
